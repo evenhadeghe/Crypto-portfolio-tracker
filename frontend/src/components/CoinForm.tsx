@@ -1,12 +1,13 @@
-import { useState } from "react";
-import type { FormEvent, ChangeEvent } from "react";
-import type { CoinFormData } from "../types/Coin";
+import { useState, useEffect } from "react";
+import type { Coin, CoinFormData } from "../types/Coin";
 
-interface CoinFormProps {
+interface Props {
   onAddCoin: (coin: CoinFormData) => void;
+  onUpdateCoin: (coin: CoinFormData) => void;
+  editingCoin: Coin | null;
 }
 
-function CoinForm({ onAddCoin }: CoinFormProps) {
+function CoinForm({ onAddCoin, onUpdateCoin, editingCoin }: Props) {
   const [formData, setFormData] = useState<CoinFormData>({
     coin_name: "",
     symbol: "",
@@ -15,18 +16,32 @@ function CoinForm({ onAddCoin }: CoinFormProps) {
     category: "",
   });
 
-  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+  useEffect(() => {
+    if (editingCoin) {
+      setFormData(editingCoin);
+    }
+  }, [editingCoin]);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
 
     setFormData((prev) => ({
       ...prev,
-      [name]: name === "amount" || name === "buy_price" ? Number(value) : value,
+      [name]:
+        name === "amount" || name === "buy_price"
+          ? Number(value)
+          : value,
     }));
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onAddCoin(formData);
+
+    if (editingCoin) {
+      onUpdateCoin(formData);
+    } else {
+      onAddCoin(formData);
+    }
 
     setFormData({
       coin_name: "",
@@ -38,57 +53,18 @@ function CoinForm({ onAddCoin }: CoinFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h2>Add Coin</h2>
+    <form onSubmit={handleSubmit} style={{ marginBottom: "20px" }}>
+      <h2>{editingCoin ? "Edit Coin" : "Add Coin"}</h2>
 
-      <input
-        type="text"
-        name="coin_name"
-        placeholder="Coin name"
-        value={formData.coin_name}
-        onChange={handleChange}
-        required
-      />
+      <input name="coin_name" placeholder="Name" value={formData.coin_name} onChange={handleChange} />
+      <input name="symbol" placeholder="Symbol" value={formData.symbol} onChange={handleChange} />
+      <input name="amount" type="number" placeholder="Amount" value={formData.amount} onChange={handleChange} />
+      <input name="buy_price" type="number" placeholder="Buy Price" value={formData.buy_price} onChange={handleChange} />
+      <input name="category" placeholder="Category" value={formData.category} onChange={handleChange} />
 
-      <input
-        type="text"
-        name="symbol"
-        placeholder="Symbol"
-        value={formData.symbol}
-        onChange={handleChange}
-        required
-      />
-
-      <input
-        type="number"
-        name="amount"
-        placeholder="Amount"
-        value={formData.amount}
-        onChange={handleChange}
-        required
-        step="any"
-      />
-
-      <input
-        type="number"
-        name="buy_price"
-        placeholder="Buy price"
-        value={formData.buy_price}
-        onChange={handleChange}
-        required
-        step="any"
-      />
-
-      <input
-        type="text"
-        name="category"
-        placeholder="Category"
-        value={formData.category}
-        onChange={handleChange}
-        required
-      />
-
-      <button type="submit">Add Coin</button>
+      <button type="submit" style={{ marginTop: "10px" }}>
+        {editingCoin ? "Update Coin" : "Add Coin"}
+      </button>
     </form>
   );
 }

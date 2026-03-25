@@ -46,9 +46,11 @@ function App() {
 
   return (
     <div style={{ maxWidth: "800px", margin: "0 auto", padding: "20px" }}>
-      <h1>Crypto Portfolio Tracker</h1>
+      <h1 style={{ textAlign: "center" }}>Crypto Portfolio Tracker</h1>
 
-      <h2>Total Value: {totalValue.toFixed(2)}</h2>
+      <h2 style={{ textAlign: "center", marginBottom: "20px" }}>
+        Total Value: {totalValue.toFixed(2)}
+      </h2>
 
       <CoinForm
         onAddCoin={addCoin}
@@ -56,7 +58,7 @@ function App() {
         editingCoin={editingCoin}
       />
 
-      <hr />
+      <hr style={{ margin: "20px 0" }} />
 
       <CoinList
         coins={coins}

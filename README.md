@@ -72,18 +72,21 @@ DELETE /coins/{id} – ta bort coin
 
 ## Projektstruktur
 crypto-portfolio-tracker/
-│
 ├── backend/
 │   ├── app.py
 │   ├── database.py
 │   ├── models/
 │   ├── schemas/
 │   └── routes/
-│
 ├── frontend/
 │   ├── src/
-│   └── package.json
-│
+│   ├── public/
+│   ├── package.json
+│   └── vite.config.ts
+├── cypress/
+├── cypress.config.js
+├── package.json
+├── package-lock.json
 └── README.md
 
 

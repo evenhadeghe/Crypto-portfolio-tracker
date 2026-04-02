@@ -8,7 +8,11 @@ __pycache__/
 
 # Node
 node_modules/
+frontend/node_modules/
+
+# Build files
 dist/
+frontend/dist/
 
 # Env
 .env
